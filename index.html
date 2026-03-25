@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bocatto · Pastelería Artesanal Lima</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1C1109;
+  --cream: #FBF5EC;
+  --warm-white: #FFF9F2;
+  --caramel: #C4782A;
+  --caramel-light: #E8A45A;
+  --caramel-dark: #8B5218;
+  --gold: #D4A843;
+  --blush: #F2DCC8;
+  --terra: #9E4F1A;
+  --muted: #8A7060;
+  --green-gain: #1D6B3E;
+  --green-gain-bg: #E8F5EE;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  font-family: 'Outfit', sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─── GRAIN OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.4;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hbc1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(196,120,42,0.18) 0%, transparent 70%);
+  top: -120px; left: -100px;
+  animation: drift1 12s ease-in-out infinite;
+}
+.hbc2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%);
+  bottom: -80px; right: -80px;
+  animation: drift2 15s ease-in-out infinite;
+}
+.hbc3 {
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(196,120,42,0.08) 0%, transparent 70%);
+  top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: drift3 9s ease-in-out infinite;
+}
+
+@keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,20px)} }
+@keyframes drift2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,30px)} }
+@keyframes drift3 { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.3)} }
+
+.hero-eyebrow {
+  font-family: 'Outfit', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--caramel-light);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(72px, 18vw, 130px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s forwards;
+  position: relative;
+}
+.hero-logo .dot {
+  color: var(--caramel);
+  font-style: italic;
+}
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(16px, 4vw, 22px);
+  color: rgba(255,255,255,0.5);
+  margin-top: 16px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.6s forwards;
+}
+
+.hero-divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--caramel), transparent);
+  margin: 32px auto;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s forwards;
+}
+
+.hero-info {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 1s forwards;
+}
+.hero-info-item {
+  text-align: center;
+}
+.hero-info-item .val {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--caramel-light);
+}
+.hero-info-item .lbl {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.9s 1.2s forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--caramel);
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 60px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--caramel-dark); transform: translateY(-2px); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 14px 24px;
+  border-radius: 60px;
+  border: 1px solid rgba(255,255,255,0.15);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  animation: fadeUp 1s 1.6s forwards;
+}
+.scroll-hint span {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+}
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 1.5px solid rgba(255,255,255,0.25);
+  border-bottom: 1.5px solid rgba(255,255,255,0.25);
+  transform: rotate(45deg);
+  animation: bounce 1.8s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100%{transform:rotate(45deg) translate(0,0)} 50%{transform:rotate(45deg) translate(3px,3px)} }
+
+/* ─── SECTION ─── */
+.section {
+  padding: 64px 20px 40px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.section-label-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.section-label-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--caramel), transparent);
+}
+.section-label-icon {
+  font-size: 22px;
+}
+
+/* ─── GRID ─── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+/* ─── CARD ─── */
+.card {
+  background: var(--warm-white);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(196,120,42,0.1);
+  transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 20px 48px rgba(28,17,9,0.12);
+}
+
+.card-banner {
+  height: 96px;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px 18px;
+  position: relative;
+}
+.card-banner-salado { background: linear-gradient(135deg, #3D2B1A 0%, #6B3F1F 100%); }
+.card-banner-dulce   { background: linear-gradient(135deg, #4A1F1F 0%, #7B3628 100%); }
+.card-banner-mini    { background: linear-gradient(135deg, #1F2D1A 0%, #3B5428 100%); }
+.card-banner-pedido  { background: linear-gradient(135deg, #1A2040 0%, #2D3D6B 100%); }
+
+.card-emoji-bg {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 42px;
+  opacity: 0.22;
+  filter: saturate(0);
+  user-select: none;
+}
+.card-emoji-fg {
+  font-size: 30px;
+  position: absolute;
+  top: 14px;
+  right: 16px;
+}
+
+.card-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.08);
+}
+
+.card-body {
+  padding: 16px 18px 18px;
+}
+
+.card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 3px;
+}
+.card-desc {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(196,120,42,0.08);
+}
+
+.price-wrap {}
+.price-tag-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  margin-bottom: 2px;
+}
+.price-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.price-amount sup {
+  font-size: 14px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  vertical-align: super;
+}
+.price-amount sub {
+  font-size: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  color: var(--muted);
+  vertical-align: baseline;
+}
+.price-unit {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ganancia-chip {
+  background: var(--blush);
+  color: var(--caramel-dark);
+  border-radius: 12px;
+  padding: 6px 12px;
+  text-align: right;
+  max-width: 130px;
+}
+.ganancia-chip .g-label {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.ganancia-chip .g-val {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* WIDE */
+.card-wide { grid-column: 1 / -1; }
+.card-wide .card-banner { height: 88px; }
+
+/* ─── BANNER PACK ─── */
+.pack-banner {
+  background: var(--ink);
+  border-radius: 20px;
+  padding: 28px 28px;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(196,120,42,0.2);
+}
+.pack-banner::before {
+  content: '🍽️';
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 80px;
+  opacity: 0.07;
+}
+.pack-banner-left {}
+.pack-banner-eyebrow {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--caramel-light);
+  margin-bottom: 6px;
+}
+.pack-banner-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+}
+.pack-banner-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 4px;
+}
+.pack-banner-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.pack-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--caramel-light);
+  line-height: 1;
+}
+.pack-gain {
+  background: rgba(255,255,255,0.12);
+  color: var(--caramel-light);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-style: italic;
+}
+
+/* ─── CUPCAKE SPECIAL ─── */
+.special-card {
+  background: linear-gradient(135deg, #1A2040 0%, #2D3D6B 60%, #1A2040 100%);
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border: 1px solid rgba(100,140,220,0.15);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.special-card::after {
+  content: '🧁';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 70px;
+  opacity: 0.1;
+}
+.special-left {}
+.special-eyebrow {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7B9FE8;
+  margin-bottom: 6px;
+}
+.special-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+}
+.special-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 4px;
+}
+.special-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 40px;
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.special-cta:hover { background: rgba(255,255,255,0.14); color: #fff; }
+
+/* ─── NOTE ─── */
+.note-bar {
+  background: var(--blush);
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-size: 12px;
+  color: var(--caramel-dark);
+  text-align: center;
+  line-height: 1.6;
+  margin: 8px 0 32px;
+  border: 1px solid rgba(196,120,42,0.15);
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--ink);
+  padding: 56px 24px 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(circle, rgba(196,120,42,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.footer-logo .dot { color: var(--caramel); font-style: italic; }
+.footer-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 32px;
+}
+.footer-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--caramel);
+  margin: 0 auto 32px;
+}
+.footer-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 8px;
+}
+.footer-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 28px;
+}
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 16px 36px;
+  border-radius: 60px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.02em;
+}
+.wa-btn:hover { background: #128C4E; transform: translateY(-2px); }
+.wa-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+.footer-note {
+  font-size: 10px;
+  color: rgba(255,255,255,0.2);
+  margin-top: 20px;
+  letter-spacing: 0.06em;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .card-wide { grid-column: 1; }
+  .pack-banner-right { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg-circle hbc1"></div>
+  <div class="hero-bg-circle hbc2"></div>
+  <div class="hero-bg-circle hbc3"></div>
+
+  <p class="hero-eyebrow">✦ Pastelería artesanal · Lima, Perú ✦</p>
+
+  <h1 class="hero-logo">
+    Boc<span class="dot">a</span>tto
+  </h1>
+
+  <p class="hero-tagline">El sabor que te hace volver</p>
+
+  <div class="hero-divider"></div>
+
+  <div class="hero-info">
+    <div class="hero-info-item">
+      <div class="val">Artesanal</div>
+      <div class="lbl">Hecho al momento</div>
+    </div>
+    <div class="hero-info-item">
+      <div class="val">24h</div>
+      <div class="lbl">Anticipación pedido</div>
+    </div>
+    <div class="hero-info-item">
+      <div class="val">Lima</div>
+      <div class="lbl">Delivery disponible</div>
+    </div>
+  </div>
+
+  <div class="hero-cta-row">
+    <a href="https://wa.me/51923505648?text=Hola!%20Vi%20el%20catálogo%20de%20Bocatto%20y%20quiero%20hacer%20un%20pedido%20🍰" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.847L0 24l6.335-1.508C8.048 23.446 9.988 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.893 0-3.659-.52-5.168-1.422l-.371-.22-3.76.895.953-3.665-.24-.386C2.508 15.374 2.182 13.73 2.182 12c0-5.417 4.401-9.818 9.818-9.818 5.417 0 9.818 4.401 9.818 9.818 0 5.417-4.401 9.818-9.818 9.818z"/></svg>
+      Pedir ahora
+    </a>
+    <a href="#menu" class="btn-secondary">Ver catálogo ↓</a>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══ MENÚ ═══ -->
+<div id="menu">
+
+<!-- ── SALADOS ── -->
+<div class="section">
+  <div class="section-label reveal">
+    <span class="section-label-icon">🧆</span>
+    <span class="section-label-text">Salados</span>
+    <div class="section-label-line"></div>
+  </div>
+
+  <!-- PACK BOCADITOS (destacado) -->
+  <div class="pack-banner reveal">
+    <div class="pack-banner-left">
+      <div class="pack-banner-eyebrow">⭐ Ideal para eventos y reuniones</div>
+      <div class="pack-banner-title">Pack Bocaditos<br>100 unidades</div>
+      <div class="pack-banner-sub">Surtido variado · Perfecto para cumpleaños, baby shower, reuniones</div>
+    </div>
+    <div class="pack-banner-right">
+      <div class="pack-price">S/ 35</div>
+      <div class="pack-gain">✨ Ideal para eventos</div>
+    </div>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="card reveal">
+      <div class="card-banner card-banner-salado">
+        <span class="card-emoji-fg">🥟</span>
+        <span class="card-tag">🔥 Más pedido</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Empanadas</div>
+        <div class="card-desc">Pollo y carne · por docena</div>
+        <div class="card-footer">
+          <div class="price-wrap">
+            <div class="price-tag-label">Precio</div>
+            <div class="price-amount"><sup>S/</sup>25<sub> /doc</sub></div>
+            <div class="price-unit">S/ 2.50 por unidad</div>
+          </div>
+          <div class="ganancia-chip">
+            <div class="g-label">⭐ Por qué elegirlas</div>
+            <div class="g-val">Relleno jugoso y masa crocante</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-banner card-banner-salado">
+        <span class="card-emoji-fg">🌭</span>
+        <span class="card-tag">Snack favorito</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Enrollado de hot dog</div>
+        <div class="card-desc">Crujiente por fuera · por docena</div>
+        <div class="card-footer">
+          <div class="price-wrap">
+            <div class="price-tag-label">Precio</div>
+            <div class="price-amount"><sup>S/</sup>25<sub> /doc</sub></div>
+            <div class="price-unit">S/ 2.50 por unidad</div>
+          </div>
+          <div class="ganancia-chip">
+            <div class="g-label">⭐ Por qué elegirlo</div>
+            <div class="g-val">Favorito en reuniones y fiestas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── TORTAS Y POSTRES ── -->
+<div class="section" style="padding-top: 16px;">
+  <div class="section-label reveal">
+    <span class="section-label-icon">🍰</span>
+    <span class="section-label-text">Tortas y postres</span>
+    <div class="section-label-line"></div>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="card reveal">
+      <div class="card-banner card-banner-dulce">
+        <span class="card-emoji-fg">🍦</span>
+        <span class="card-tag">💛 Favorita</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Torta helada</div>
+        <div class="card-desc">Tamaño familiar</div>
+        <div class="card-footer">
+          <div class="price-wrap">
+            <div class="price-tag-label">Precio</div>
+            <div class="price-amount"><sup>S/</sup>40</div>
+            <div class="price-unit">Incluye decoración básica</div>
+          </div>
+          <div class="ganancia-chip">
+            <div class="g-label">⭐ Por qué elegirla</div>
+            <div class="g-val">La favorita de muchos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-banner card-banner-dulce">
+        <span class="card-emoji-fg">🎂</span>
+        <span class="card-tag">🏆 Top ventas</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">El Imperial</div>
+        <div class="card-desc">Torta clásica · También conocida como Torta Imposible</div>
+        <div class="card-footer">
+          <div class="price-wrap">
+            <div class="price-tag-label">Precio</div>
+            <div class="price-amount"><sup>S/</sup>55</div>
+            
+          </div>
+          <div class="ganancia-chip">
+            <div class="g-label">⭐ Por qué elegirla</div>
+            <div class="g-val">La clásica que siempre triunfa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-banner card-banner-dulce">
+        <span class="card-emoji-fg">🍋</span>
+        <span class="card-tag">Todos los sabores</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Keke de sabores</div>
+        <div class="card-desc">Naranja, fresa, coco, plátano, marmoleado, chocolate, higo</div>
+        <div class="card-footer">
+          <div class="price-wrap">
+            <div class="price-tag-label">Precio</div>
+            <div class="price-amount"><sup>S/</sup>25</div>
+            <div class="price-unit">Alto y bajo disponibles</div>
+          </div>
+          <div class="ganancia-chip">
+            <div class="g-label">⭐ Por qué elegirlo</div>
+            <div class="g-val">Son esponjosos y de distintos sabores</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-banner card-banner-dulce">
+        <span class="card-emoji-fg">🥧</span>
+        <span class="card-tag">Postre clásico</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Pie de manzana</div>
+        <div class="card-desc">Relleno casero · Masa crocante</div>
+        <div class="card-footer">
+          <div class="price-wrap">
+            <div class="price-tag-label">Precio</div>
+            <div class="price-amount"><sup>S/</sup>28</div>
+            <div class="price-unit">Tamaño estándar</div>
+          </div>
+          <div class="ganancia-chip">
+            <div class="g-label">⭐ Por qué elegirlo</div>
+            <div class="g-val">Casero, crocante y delicioso</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── DULCES CHICOS ── -->
+<div class="section" style="padding-top: 16px;">
+  <div class="section-label reveal">
+    <span class="section-label-icon">🍬</span>
+    <span class="section-label-text">Dulces y bocaditos</span>
+    <div class="section-label-line"></div>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="card reveal">
+      <div class="card-banner card-banner-mini">
+        <span class="card-emoji-fg">🍪</span>
+        <span class="card-tag">🎁 Regalo ideal</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Alfajores</div>
+        <div class="card-desc">Clásicos artesanales · por docena</div>
+        <div class="card-footer">
+          <div class="price-wrap">
+            <div class="price-tag-label">Precio</div>
+            <div class="price-amount"><sup>S/</sup>25<sub> /doc</sub></div>
+            <div class="price-unit">S/ 2.50 por unidad</div>
+          </div>
+          <div class="ganancia-chip">
+            <div class="g-label">⭐ Por qué elegirlos</div>
+            <div class="g-val">Regalo perfecto, sabor único</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-banner card-banner-mini">
+        <span class="card-emoji-fg">🌀</span>
+        <span class="card-tag">Unidad o docena</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Pionono</div>
+        <div class="card-desc">Suave y esponjoso · tradicional</div>
+        <div class="card-footer">
+          <div class="price-wrap">
+            <div class="price-tag-label">Precio</div>
+            <div class="price-amount"><sup>S/</sup>4<sub> /und</sub></div>
+            <div class="price-unit">Docena: S/ 40</div>
+          </div>
+          <div class="ganancia-chip">
+            <div class="g-label">⭐ Por qué elegirlo</div>
+            <div class="g-val">Suave, esponjoso y tradicional</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+    <div class="card reveal">
+      <div class="card-banner card-banner-mini">
+        <span class="card-emoji-fg">🎉</span>
+        <span class="card-tag">🍬 Salado y dulce</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Bocaditos surtidos</div>
+        <div class="card-desc">Empanadita de carne, de queso, de boda · Enrollado de hot dog, de aceituna · Pizza · Alfajor · Nidito de amor · Orejitas</div>
+        <div class="card-footer">
+          <div class="price-wrap">
+            <div class="price-tag-label">Precio</div>
+            <div class="price-amount"><sup>S/</sup>40</div>
+            <div class="price-unit">Surtido a elegir</div>
+          </div>
+          <div class="ganancia-chip">
+            <div class="g-label">⭐ Por qué elegirlos</div>
+            <div class="g-val">Variedad para todos los gustos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- CUPCAKES ESPECIAL -->
+  <div class="special-card reveal">
+    <div class="special-left">
+      <div class="special-eyebrow">✨ Solo a pedido · Diseño personalizado</div>
+      <div class="special-title">Cupcakes temáticos</div>
+      <div class="special-sub">Decorados a mano · Mínimo 12 unidades · Precio según diseño</div>
+    </div>
+    <a href="https://wa.me/51923505648?text=Hola!%20Quisiera%20cotizar%20cupcakes%20personalizados%20🧁" class="special-cta">
+      Cotizar →
+    </a>
+  </div>
+
+  <div class="note-bar reveal">
+    🕐 <strong>Pedidos con mínimo 24 horas de anticipación</strong> · Todos los productos son frescos y elaborados artesanalmente<br>
+    🛵 El delivery lo coordinas tú (InDriver / Rappi Envíos) · Costo aparte según tu zona
+  </div>
+</div>
+
+</div><!-- fin #menu -->
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-logo">Boc<span class="dot">a</span>tto</div>
+  <div class="footer-tagline">El sabor que te hace volver</div>
+  <div class="footer-divider"></div>
+  <p class="footer-title">¿Listo para hacer tu pedido?</p>
+  <p class="footer-sub">Escríbenos y te respondemos al instante 🍰</p>
+  <a href="https://wa.me/51923505648?text=Hola!%20Vi%20el%20catálogo%20de%20Bocatto%20y%20quiero%20hacer%20un%20pedido%20🍰" class="wa-btn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.847L0 24l6.335-1.508C8.048 23.446 9.988 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.893 0-3.659-.52-5.168-1.422l-.371-.22-3.76.895.953-3.665-.24-.386C2.508 15.374 2.182 13.73 2.182 12c0-5.417 4.401-9.818 9.818-9.818 5.417 0 9.818 4.401 9.818 9.818 0 5.417-4.401 9.818-9.818 9.818z"/></svg>
+    Pedir por WhatsApp
+  </a>
+  <p class="footer-note">@bocatto.lima · Lima, Perú · 2026</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
